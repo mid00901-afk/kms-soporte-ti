@@ -58,10 +58,10 @@ Procedimiento Paso a Paso:
 Procedimiento Paso a Paso:
 1. Validar autorización: Confirmar que el ticket cuente con la firma digital del gerente del área solicitante.
 2. Identificar perfil en matriz: Ingresar al módulo Administración > Seguridad > Roles de Usuario en el ERP y asignar únicamente el rol correspondiente:
-   - Auxiliar Contable / Facturación: Perfil FIN-OPERATIVO (lectura y emisión de facturas; sin permiso de cancelación).
-   - Gerente de Área: Perfil MGR-APROBADOR (lectura global de su centro de costos y autorización de órdenes de compra).
-   - Almacén y Logística: Perfil LOG-INVENTARIO (entradas, salidas y consulta de existencias).
-   - Ventas: Perfil COM-COTIZADOR (creación de cotizaciones y consulta de catálogo de clientes).
+  - Auxiliar Contable / Facturación: Perfil FIN-OPERATIVO (lectura y emisión de facturas; sin permiso de cancelación).
+  - Gerente de Área: Perfil MGR-APROBADOR (lectura global de su centro de costos y autorización de órdenes de compra).
+  - Almacén y Logística: Perfil LOG-INVENTARIO (entradas, salidas y consulta de existencias).
+  - Ventas: Perfil COM-COTIZADOR (creación de cotizaciones y consulta de catálogo de clientes).
 3. Pruebas de acceso: Solicitar al usuario que inicie sesión y confirme que visualiza los módulos autorizados sin errores de permiso denegado (ERR-403)."""
     },
     {
@@ -101,9 +101,9 @@ Procedimiento de Solución:
 1. Verificar conectividad base: Confirmar que el usuario tiene acceso estable a internet y que no está conectado desde una red pública con puertos restringidos (hoteles o aeropuertos).
 2. Renovar certificado local: Abrir el símbolo del sistema (CMD) como administrador en el equipo del usuario y ejecutar el comando gpupdate /force para descargar el nuevo certificado desde el controlador de dominio.
 3. Reiniciar servicios de red: Ejecutar en secuencia:
-   - net stop PolicyAgent
-   - net start PolicyAgent
-   - ipconfig /flushdns
+  - net stop PolicyAgent
+  - net start PolicyAgent
+  - ipconfig /flushdns
 4. Validación: Pedir al usuario que cierre completamente el cliente VPN desde la bandeja del sistema, lo abra nuevamente e inicie sesión."""
     },
     {
@@ -123,9 +123,9 @@ Causa Raíz: El adaptador inalámbrico permanece anclado a un punto de acceso (A
 Procedimiento de Solución:
 1. Reconexión de interfaz: Desactivar el Wi-Fi del equipo durante 10 segundos y volver a conectarse a la red CORP-5GHz.
 2. Renovación de dirección IP y DNS: Abrir la terminal de Windows (CMD) y ejecutar los siguientes tres comandos uno por uno:
-   - ipconfig /release
-   - ipconfig /renew
-   - ipconfig /flushdns
+  - ipconfig /release
+  - ipconfig /renew
+  - ipconfig /flushdns
 3. Verificación de latencia: Ejecutar ping 10.10.1.1 -n 10 (puerta de enlace interna). Si la pérdida de paquetes es del 0% y el tiempo es menor a 15 ms, la conexión queda restablecida."""
     },
     {
@@ -201,9 +201,9 @@ Procedimiento Paso a Paso:
 Causa Raíz: El protocolo automático WSD de Windows perdió la ruta hacia el equipo multifuncional; la conexión debe realizarse mediante puerto TCP/IP estándar directo.
 Procedimiento de Solución:
 1. Identificar IP de la impresora: Revisar la etiqueta frontal pegada en el equipo físico según el piso:
-   - Piso 1 (Recepción y Ventas): 10.10.20.51
-   - Piso 2 (Finanzas y RH): 10.10.20.52
-   - Piso 3 (Operaciones y TI): 10.10.20.53
+  - Piso 1 (Recepción y Ventas): 10.10.20.51
+  - Piso 2 (Finanzas y RH): 10.10.20.52
+  - Piso 3 (Operaciones y TI): 10.10.20.53
 2. Agregar dispositivo manualmente: En Windows, ir a Configuración > Bluetooth y dispositivos > Impresoras y escáneres y hacer clic en Agregar dispositivo.
 3. Configurar puerto TCP/IP: Esperar 5 segundos y seleccionar La impresora que quiero no está en la lista -> Agregar una impresora por medio de una dirección IP o un nombre de host.
 4. Finalizar: Elegir tipo de dispositivo Dispositivo TCP/IP, escribir la dirección IP correspondiente al piso, hacer clic en Siguiente e imprimir una página de prueba."""
@@ -222,13 +222,13 @@ Procedimiento de Solución:
         "estado": "Publicado",
         "contenido": """Propósito: Establecer los tiempos máximos de atención (SLA) según la severidad del incidente y las reglas obligatorias antes de escalar un ticket al Nivel 2.
 1. Matriz de Prioridades y Tiempos de Servicio:
-   - Prioridad Crítica (P1): Caída total del ERP, servidor de correo o red de un piso completo. Tiempo de primera respuesta: 15 minutos. Tiempo máximo de resolución: 2 horas.
-   - Prioridad Alta (P2): Usuario bloqueado sin poder operar (falla de VPN, alta de nuevo ingreso del día). Tiempo de primera respuesta: 30 minutos. Tiempo máximo de resolución: 4 horas.
-   - Prioridad Media (P3): Degradación parcial del servicio con alternativa disponible (lentitud Wi-Fi, cambio de teléfono 2FA). Tiempo de primera respuesta: 2 horas. Tiempo máximo de resolución: 24 horas.
-   - Prioridad Baja (P4): Solicitudes rutinarias o consultas (instalación de Office, configuración de impresora). Tiempo de primera respuesta: 4 horas. Tiempo máximo de resolución: 48 horas.
+  - Prioridad Crítica (P1): Caída total del ERP, servidor de correo o red de un piso completo. Tiempo de primera respuesta: 15 minutos. Tiempo máximo de resolución: 2 horas.
+  - Prioridad Alta (P2): Usuario bloqueado sin poder operar (falla de VPN, alta de nuevo ingreso del día). Tiempo de primera respuesta: 30 minutos. Tiempo máximo de resolución: 4 horas.
+  - Prioridad Media (P3): Degradación parcial del servicio con alternativa disponible (lentitud Wi-Fi, cambio de teléfono 2FA). Tiempo de primera respuesta: 2 horas. Tiempo máximo de resolución: 24 horas.
+  - Prioridad Baja (P4): Solicitudes rutinarias o consultas (instalación de Office, configuración de impresora). Tiempo de primera respuesta: 4 horas. Tiempo máximo de resolución: 48 horas.
 2. Reglas de Escalamiento de Nivel 1 a Nivel 2:
-   - Ningún técnico Junior puede escalar un ticket sin haber buscado previamente en el KMS y documentado en el historial del ticket qué artículos intentó aplicar.
-   - Si un incidente P1 o P2 supera el 50% de su tiempo SLA sin resolverse, el ticket debe escalarse automáticamente al Técnico Senior N2 con una bitácora clara de las pruebas realizadas."""
+  - Ningún técnico Junior puede escalar un ticket sin haber buscado previamente en el KMS y documentado en el historial del ticket qué artículos intentó aplicar.
+  - Si un incidente P1 o P2 supera el 50% de su tiempo SLA sin resolverse, el ticket debe escalarse automáticamente al Técnico Senior N2 con una bitácora clara de las pruebas realizadas."""
     }
 ]
 
@@ -308,7 +308,8 @@ st.sidebar.info(
     f"**Permisos activos:**\n"
     f"- Lectura interna TI: {'✅' if current_perms['ver_interno'] else '❌ (Solo Autoservicio)'}\n"
     f"- Crear borradores: {'✅' if current_perms['crear'] else '❌'}\n"
-    f"- Aprobar publicación: {'✅' if current_perms['aprobar'] else '❌'}"
+    f"- Aprobar publicación: {'✅' if current_perms['aprobar'] else '❌'}\n"
+    f"- Eliminar activos: {'✅' if current_perms['admin'] else '❌ (Solo en borrador N2)'}"
 )
 
 st.sidebar.divider()
@@ -427,7 +428,7 @@ with tabs[1]:
         st.dataframe(df_meta, use_container_width=True, hide_index=True)
         
         st.markdown("### Detalle de Activos")
-        for art in filtered:
+        for idx_f, art in enumerate(filtered):
             badge = "🟢 Publicado" if art["estado"] == "Publicado" else "🟡 Borrador (Pendiente)"
             with st.expander(f"**{art['id']}** — {art['titulo']}  |  [{badge}]  |  Criticidad: {art['criticidad']}"):
                 c1, c2, c3 = st.columns(3)
@@ -437,6 +438,15 @@ with tabs[1]:
                 st.markdown(f"**Etiquetas:** `{' '.join(art['etiquetas'])}`")
                 st.divider()
                 st.markdown(art["contenido"])
+                
+                # Botón de eliminación directa solo para el Administrador KMS
+                if current_perms["admin"]:
+                    st.divider()
+                    if st.button(f"🗑️ Eliminar Activo {art['id']}", key=f"admin_del_{art['id']}_{idx_f}"):
+                        articles = [a for a in articles if a["id"] != art["id"]]
+                        save_articles(articles)
+                        st.warning(f"Activo `{art['id']}` eliminado permanentemente.")
+                        st.rerun()
 
 # ------------------------------------------
 # TAB 3: CREACIÓN DE NUEVOS ACTIVOS (EXTERIORIZACIÓN SECI)
@@ -516,11 +526,17 @@ if current_perms["aprobar"]:
                         st.markdown(f"**Autor:** {art['autor']} | **Categoría:** {art['categoria']} | **Criticidad:** {art['criticidad']}")
                         st.text(art["contenido"])
                         
-                        c_btn1, c_btn2 = st.columns([1, 4])
-                        if c_btn1.button("✅ Aprobar y Publicar", key=f"approve_{art['id']}_{idx}"):
+                        c_btn1, c_btn2, c_btn3 = st.columns([1.3, 1.3, 2.4])
+                        if c_btn1.button("✅ Aprobar y Publicar", key=f"approve_{art['id']}_{idx}", use_container_width=True):
                             articles[idx]["estado"] = "Publicado"
                             articles[idx]["aprobador"] = role
                             articles[idx]["fecha_actualizacion"] = datetime.now().strftime("%d/%m/%Y")
                             save_articles(articles)
                             st.success(f"Artículo `{art['id']}` aprobado y disponible en el buscador RAG.")
+                            st.rerun()
+                            
+                        if c_btn2.button("🗑️ Rechazar y Eliminar", key=f"delete_{art['id']}_{idx}", use_container_width=True):
+                            articles.pop(idx)
+                            save_articles(articles)
+                            st.warning(f"Borrador `{art['id']}` rechazado y eliminado del sistema.")
                             st.rerun()
